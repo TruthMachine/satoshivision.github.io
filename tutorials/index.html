@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Tutorials and guides for Satoshi Vision software, including the SatoshiVision Offline Signer.">
+
+    <meta name="theme-color" content="#111214">
+
+    <title>Tutorials & Guides | Satoshi Vision</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #111214;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #111214;
+            border-bottom: 1px solid #303236;
+            padding: 16px 6%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .brand img {
+            display: block;
+            width: 220px;
+            max-width: 45vw;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #c5c5c5;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #ff8800;
+        }
+
+        /* PAGE INTRODUCTION */
+
+        .page-intro {
+            max-width: 1100px;
+            margin: auto;
+            padding: 48px 25px 38px;
+        }
+
+        .page-intro h1 {
+            font-size: clamp(32px, 4.5vw, 42px);
+            line-height: 1.2;
+            margin-bottom: 12px;
+            letter-spacing: -1.5px;
+        }
+
+        .page-intro h1 span {
+            color: #ff8800;
+        }
+
+        .page-intro p {
+            color: #aaaaaa;
+            max-width: 720px;
+            font-size: 16px;
+        }
+
+        /* TUTORIAL */
+
+        .tutorial-section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 10px 25px 100px;
+        }
+
+        .tutorial-card {
+            background: #1c1e21;
+            border: 1px solid #35373a;
+            border-radius: 8px;
+            padding: 30px;
+            transition: border-color 0.2s;
+        }
+
+        .tutorial-card:hover {
+            border-color: #ff8800;
+        }
+
+        .tutorial-card h2 {
+            color: #ff8800;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .tutorial-card p {
+            color: #aaaaaa;
+            font-size: 15px;
+            max-width: 760px;
+            margin-bottom: 20px;
+        }
+
+        .tutorial-card p a {
+            color: #75aaff;
+            transition: color 0.2s;
+        }
+
+        .tutorial-card p a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .tutorial-link {
+            display: inline-block;
+            color: #75aaff;
+            font-size: 15px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .tutorial-link:hover {
+            color: #ffffff;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 20px;
+            text-align: center;
+            color: #777777;
+            font-size: 13px;
+            border-top: 1px solid #303236;
+        }
+
+        footer a {
+            color: #ff8800;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .brand img {
+                width: 200px;
+                max-width: 80vw;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-intro {
+                padding: 38px 22px 30px;
+            }
+
+            .page-intro p {
+                font-size: 15px;
+            }
+
+            .tutorial-section {
+                padding: 10px 22px 70px;
+            }
+
+            .tutorial-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a class="brand" href="../index.html">
+            <img
+                src="../theme/img/satoshivisionwhiteorangelogo.png"
+                alt="Satoshi Vision"
+            >
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="index.html">Tutorials</a>
+            <a href="https://github.com/TruthMachine">GitHub</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <!-- PAGE INTRODUCTION -->
+
+    <section class="page-intro">
+
+        <h1>
+            Tutorials <span>& Guides</span>
+        </h1>
+
+        <p>
+            Explore practical guides and step-by-step
+            instructions for using Satoshi Vision software,
+            managing keys and securely signing transactions.
+        </p>
+
+    </section>
+
+    <!-- TUTORIAL -->
+
+    <section class="tutorial-section">
+
+        <div class="tutorial-card">
+
+            <h2>SatoshiVision Offline Signer</h2>
+
+            <p>
+                SatoshiVision Offline Signer is designed to be used
+                with <a href="https://electrumsv.io" target="_blank" rel="noopener noreferrer">ElectrumSVP</a>
+                version 0.3.0 and higher. This guide walks through
+                the offline transaction-signing process and explains
+                how to keep your private keys isolated from
+                internet-connected systems.
+            </p>
+
+            <a class="tutorial-link" href="satoshivision-signer/">
+                Read Tutorial →
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>
+        © 2026 Satoshi Vision.
+        <a href="https://github.com/TruthMachine">
+            TruthMachine
+        </a>
+    </p>
+
+</footer>
+
+</body>
+</html>
+

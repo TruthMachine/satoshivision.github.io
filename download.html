@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download SatoshiVision-Signer 0.2.0 for Linux, Windows and macOS. Includes SHA-256 checksums and GPG signature verification.">
+    <meta name="theme-color" content="#111214">
+
+    <title>Download SatoshiVision-Signer | Satoshi Vision</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #111214;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        a {
+            color: #ff8800;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #ffaa33;
+            text-decoration: underline;
+        }
+
+        header {
+            background: #111214;
+            border-bottom: 1px solid #303236;
+            padding: 16px 6%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .brand img {
+            display: block;
+            width: 220px;
+            max-width: 45vw;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #c5c5c5;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #ff8800;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: auto;
+            padding: 65px 25px 85px;
+        }
+
+        .eyebrow {
+            color: #ff8800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(32px, 4.5vw, 42px);
+            line-height: 1.15;
+            margin: 18px 0;
+            letter-spacing: -1.2px;
+        }
+
+        h1 span,
+        h2 span {
+            color: #ff8800;
+        }
+
+        .signer-logo {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            margin: 18px auto 16px;
+        }
+
+        .intro {
+            color: #aaaaaa;
+            font-size: 17px;
+            max-width: 780px;
+            margin-bottom: 40px;
+        }
+
+        .wallet-link {
+            color: #aaaaaa;
+            font-size: 14px;
+            margin: -18px 0 32px;
+        }
+
+        .wallet-link a {
+            color: #ff8800;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .wallet-link a:hover {
+            color: #ffaa33;
+        }
+
+        .release {
+            background: #1c1e21;
+            border: 1px solid #35373a;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 45px;
+        }
+
+        .release h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .release-meta {
+            color: #999999;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .downloads {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .download-card {
+            background: #202226;
+            border: 1px solid #35373a;
+            border-radius: 7px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .download-card h3 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .download-card p {
+            color: #999999;
+            font-size: 13px;
+            min-height: 44px;
+            margin-bottom: 17px;
+            flex-grow: 1;
+        }
+
+        .button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 48px;
+            background: #ff8800;
+            color: #111214;
+            font-weight: bold;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-size: 13px;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .button:hover {
+            background: #ffaa33;
+            color: #111214;
+            text-decoration: none;
+        }
+
+        .section {
+            margin-top: 55px;
+        }
+
+        .section h2 {
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .section-intro {
+            color: #aaaaaa;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .verify {
+            background: #1c1e21;
+            border: 1px solid #35373a;
+            border-radius: 8px;
+            padding: 28px;
+        }
+
+        .verify h3 {
+            margin: 22px 0 10px;
+            color: #ffffff;
+        }
+
+        .verify h3:first-child {
+            margin-top: 0;
+        }
+
+        .verify ul {
+            list-style: none;
+        }
+
+        .verify li {
+            padding: 7px 0;
+            border-bottom: 1px solid #303236;
+            overflow-wrap: anywhere;
+        }
+
+        .verify li:last-child {
+            border-bottom: 0;
+        }
+
+        .fingerprint {
+            display: block;
+            background: #111214;
+            border: 1px solid #35373a;
+            border-radius: 5px;
+            padding: 14px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+            color: #ffb45c;
+        }
+
+        .notice {
+            border-left: 4px solid #ff8800;
+            background: #30251a;
+            color: #e3d4c1;
+            padding: 15px 18px;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        .footer {
+            border-top: 1px solid #303236;
+            margin-top: 65px;
+            padding-top: 25px;
+            color: #777777;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .brand img {
+                width: 200px;
+                max-width: 80vw;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 20px;
+            }
+
+            main {
+                padding: 40px 20px 60px;
+            }
+
+            .release,
+            .verify {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a class="brand" href="/">
+            <img src="/theme/img/satoshivisionwhiteorangelogo.png"
+                 alt="Satoshi Vision">
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#projects">Projects</a>
+            <a href="/tutorials/satoshivision-signer/">Tutorial</a>
+            <a href="https://github.com/TruthMachine">GitHub</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <div class="eyebrow">Satoshi Vision · Official Release</div>
+
+    <img
+        src="/theme/img/satoshivisionsignerlogo111.png"
+        alt="Satoshi Vision Signer"
+        class="signer-logo"
+    >
+
+    <h1>Download <span>SatoshiVision-Signer</span></h1>
+
+    <p class="intro">
+        SatoshiVision-Signer is an offline transaction signing
+        application designed to work with ElectrumSVP. It supports
+        air-gapped signing workflows, animated QR transaction
+        transfer, and offline private-key management.
+    </p>
+
+    <div class="wallet-link">
+        Need the ElectrumSVP wallet as well?
+        <a href="https://electrumsv.io/" target="_blank" rel="noopener noreferrer">
+            Download ElectrumSVP
+        </a>
+    </div>
+
+    <section class="release">
+
+        <h2>SatoshiVision-Signer 0.2.0</h2>
+
+        <p class="release-meta">
+            Official release · December 2026
+        </p>
+
+        <div class="downloads">
+
+            <div class="download-card">
+                <h3>Linux</h3>
+                <p>Portable AppImage for Linux systems.</p>
+                <a class="button"
+                   href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/SatoshiVision_Signer-0.2.0.AppImage">
+                    Download AppImage
+                </a>
+            </div>
+
+            <div class="download-card">
+                <h3>Windows</h3>
+                <p>Standalone Windows executable.</p>
+                <a class="button"
+                   href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/SatoshiVision-Signer-0.2.0.exe">
+                    Download EXE
+                </a>
+            </div>
+
+            <div class="download-card">
+                <h3>macOS · Apple Silicon</h3>
+                <p>Native application for Apple Silicon Macs.</p>
+                <a class="button"
+                   href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/SatoshiVision-Signer-0.2.0-macOS-arm64.dmg">
+                    Download ARM64 DMG
+                </a>
+            </div>
+
+            <div class="download-card">
+                <h3>macOS · Intel</h3>
+                <p>Application for Intel-based Macs.</p>
+                <a class="button"
+                   href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/SatoshiVision-Signer-0.2.0-macOS-x86_64.dmg">
+                    Download x86_64 DMG
+                </a>
+            </div>
+
+        </div>
+
+        <div class="notice">
+            For security, verify downloaded files using the published
+            SHA-256 checksums and GPG signatures before using the application.
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Download <span>Verification</span></h2>
+
+        <p class="section-intro">
+            Release files are accompanied by SHA-256 checksums and
+            detached GPG signatures. Verify the signing key fingerprint
+            independently before trusting the signatures.
+        </p>
+
+        <div class="verify">
+
+            <h3>Checksums</h3>
+
+            <ul>
+                <li>
+                    <a href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/SHA256SUMS">
+                        SHA256SUMS
+                    </a>
+                    — Checksums for all four application packages.
+                </li>
+                <li>
+                    <a href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/SHA256SUMS.asc">
+                        SHA256SUMS.asc
+                    </a>
+                    — GPG signature for the checksum file.
+                </li>
+            </ul>
+
+            <h3>Individual File Signatures</h3>
+
+            <ul>
+                <li>
+                    <a href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/SatoshiVision_Signer-0.2.0.AppImage.asc">
+                        Linux AppImage signature
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/SatoshiVision-Signer-0.2.0.exe.asc">
+                        Windows EXE signature
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/SatoshiVision-Signer-0.2.0-macOS-arm64.dmg.asc">
+                        macOS ARM64 signature
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/SatoshiVision-Signer-0.2.0-macOS-x86_64.dmg.asc">
+                        macOS Intel signature
+                    </a>
+                </li>
+            </ul>
+
+            <h3>GPG Public Key</h3>
+
+            <p>
+                <a href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/download/0.2.0/CryptoRebel-public-key.asc">
+                    Download CryptoRebel public signing key
+                </a>
+            </p>
+
+            <h3>Signing Key Fingerprint</h3>
+
+            <code class="fingerprint">
+                E9BA FA19 B15E 6C2C 158C<br>
+                DD40 0DB1 6C74 A9CA 7CF6
+            </code>
+
+            <div class="notice">
+                Always compare the fingerprint against a trusted,
+                independently obtained copy. Downloading a public key
+                and its signature from the same location does not by
+                itself establish trust.
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Getting <span>Started</span></h2>
+
+        <p class="section-intro">
+            Follow the illustrated tutorial for instructions on
+            setting up offline storage, creating or importing a
+            signing wallet, configuring an ElectrumSVP watch-only
+            wallet, and signing transactions across an airgap.
+        </p>
+
+        <a class="button" href="/tutorials/satoshivision-signer/">
+            Read the SatoshiVision-Signer Tutorial
+        </a>
+
+        <p style="margin-top:22px;color:#999;font-size:14px;">
+            <a href="https://github.com/TruthMachine/SatoshiVision-Signer/releases/tag/0.2.0">
+                View the complete 0.2.0 release on GitHub
+            </a>
+        </p>
+
+    </section>
+
+    <footer class="footer">
+        <p>Satoshi Vision · Independent Bitcoin SV software development</p>
+        <p style="margin-top:10px;">
+            <a href="/">Home</a> ·
+            <a href="/tutorials/satoshivision-signer/">Tutorial</a> ·
+            <a href="https://github.com/TruthMachine">GitHub</a>
+        </p>
+    </footer>
+
+</main>
+
+</body>
+</html>

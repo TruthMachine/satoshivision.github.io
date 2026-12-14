@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SatoshiVision-Signer Tutorial | Satoshi Vision</title>
+<meta name="description" content="A step-by-step illustrated guide to using SatoshiVision-Signer with an ElectrumSVP watch-only wallet and animated QR transaction signing.">
+<link rel="canonical" href="https://satoshivision.cash/tutorials/satoshivision-signer/">
+<style>
+:root{color-scheme:dark;--ink:#f2f2f2;--muted:#aaa;--line:#303236;--accent:#ff8800;--paper:#111214;--soft:#1c1e21}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.72 Arial,Helvetica,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{color:#ffaa33;text-decoration:underline;text-underline-offset:3px}
+.site-header{border-bottom:1px solid var(--line);background:#111214;color:#fff}.header-inner{max-width:1200px;margin:auto;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand img{display:block;width:220px;max-width:45vw;height:auto}.site-nav{display:flex;gap:30px;flex-wrap:wrap}.site-nav a{color:#c5c5c5;text-decoration:none;font-size:14px}.site-nav a:hover{color:var(--accent)}
+main{max-width:1040px;margin:0 auto;padding:52px 25px 80px}.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.035em;margin:.4em 0 .5em}h2{font-size:clamp(1.45rem,2.8vw,2rem);line-height:1.25;margin:0 0 22px;letter-spacing:-.02em}.lead{font-size:1.13rem;color:#b5b5b5;max-width:850px}.intro{padding-bottom:32px;border-bottom:1px solid var(--line);margin-bottom:34px}.notice{margin:24px 0;padding:14px 18px;border-left:4px solid var(--accent);background:#30251a;color:#e3d4c1;font-size:15px}
+.toc{background:var(--soft);border:1px solid #35373a;border-radius:8px;padding:22px 26px;margin:32px 0 48px}.toc h2{font-size:1.2rem;margin-bottom:12px}.toc ol{margin:0;padding-left:22px;columns:2;column-gap:36px}.toc li{break-inside:avoid;margin:5px 0}.toc a{font-size:15px}
+.tutorial-section{padding-top:14px;margin:0 0 52px;scroll-margin-top:20px}.tutorial-section h2{color:#fff}.step{margin:0 0 28px;padding:0 0 28px;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.step p{margin:0 0 16px}.step p:last-of-type{margin-bottom:18px}.figure{margin:18px auto 4px;text-align:center}.figure a{display:block}.figure img{display:block;width:auto;max-width:100%;max-height:900px;height:auto;margin:0 auto;border:1px solid #35373a;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.28);background:#202124}.figure figcaption{font-size:13px;color:#888;margin-top:8px}.footer{border-top:1px solid var(--line);padding-top:24px;margin-top:56px;color:#777;font-size:14px}.backtop{display:inline-block;margin-top:12px;font-size:14px}
+@media(max-width:650px){body{font-size:16px}.header-inner{align-items:center;flex-direction:column;padding:15px 20px}.brand img{width:200px;max-width:80vw}.site-nav{gap:20px;justify-content:center}main{padding:36px 20px 56px}.toc ol{columns:1}.toc{padding:18px}.lead{font-size:1.04rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header class="site-header"><div class="header-inner"><a class="brand" href="https://satoshivision.cash/"><img src="../../theme/img/satoshivisionwhiteorangeicon.png" alt="Satoshi Vision"></a><nav class="site-nav" aria-label="Main navigation"><a href="https://satoshivision.cash/#about">About</a><a href="https://satoshivision.cash/#projects">Projects</a><a href="/download.html">Download</a><a href="https://github.com/TruthMachine">GitHub</a></nav></div></header>
+<main>
+<div class="intro">
+<div class="eyebrow">Satoshi Vision · Tutorial</div>
+<h1>Using SatoshiVision-Signer with an ElectrumSVP Watch-Only Wallet</h1>
+<p class="lead">An illustrated walkthrough of offline wallet storage, watch-only wallet setup, and air-gapped transaction signing with animated QR codes.</p>
+<p>The SatoshiVision-Signer application is a tool that enables ElectrumSVP users to manage their private keys/seed phrase on an offline device. This tutorial will teach users how to use the tool in conjunction with an ElectrumSVP watch-only wallet. By using the watch-only wallet on an internet connected device, users are able to monitor transactions and their balance and craft unsigned transactions. Using the animated QR workflow, users can transfer unsigned transactions across an airgap to the signer tool which can be held on a device that is deliberately prevented from connecting to the internet (cold storage). Linux users also have the option of saving their seed phrase/private keys to a LUKS2 encrypted USB storage device which can be unlocked by password in order to sign transactions.</p>
+<p>This tutorial will walk users through the simplest basic workflow. Pay very close attention to the screenshots which tell the story of how to proceed from each step. First download the relevant SatoshiVision-Signer application for your system from <a href="/download.html">satoshivision.cash/download.html</a>. It is recommended to use a Linux based system if possible in order to take advantage of the encrypted storage option offered by the tool. Users can also follow this <a href="https://crypto-rebel.medium.com/creating-a-live-boot-able-operating-system-with-ubuntu-linux-and-a-usb-flash-drive-568b64b7008b" target="_blank" rel="noopener noreferrer">other tutorial</a> to learn how to create a bootable Ubuntu Linux system on a USB device that can be used on most laptops/PCs without affecting your main system to enable this process.</p>
+<p>Need the ElectrumSVP wallet for the watch-only portion of this workflow? Visit the <a href="https://electrumsv.io/" target="_blank" rel="noopener noreferrer">official ElectrumSVP website</a> to download it.</p>
+<div class="notice"><strong>Screenshot privacy:</strong> Recovery-phrase fields visible in three example screenshots have been redacted for publication. Never publish or share a real recovery phrase.</div>
+</div>
+<nav class="toc" aria-label="Tutorial contents"><h2>In this tutorial</h2><ol>
+<li><a href="#launch-signer">Launch the signer</a></li>
+<li><a href="#encrypted-storage">Initialize encrypted USB storage (Linux)</a></li>
+<li><a href="#signing-wallet">Create or import a signing wallet</a></li>
+<li><a href="#watch-only-wallet">Set up the ElectrumSVP watch-only wallet</a></li>
+<li><a href="#receive-funds">Receive and verify funds</a></li>
+<li><a href="#unsigned-transaction">Create and transfer an unsigned transaction</a></li>
+<li><a href="#offline-signing">Review and sign offline</a></li>
+<li><a href="#broadcast">Return the signed transaction and broadcast</a></li>
+</ol></nav>
+<section class="tutorial-section" id="launch-signer"><h2>Launch the signer</h2>
+<article class="step">
+<p>After downloading the relevant SatoshiVision-Signer package, make sure it is set to executable in properties, and double click to launch the application. You will be confronted with the Home Screen seen here:</p>
+<figure class="figure"><a href="images/screenshot-01.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-01.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 1" loading="lazy" decoding="async"></a><figcaption>Screenshot 1 · Select to view full size</figcaption></figure>
+</article>
+</section>
+<section class="tutorial-section" id="encrypted-storage"><h2>Initialize encrypted USB storage (Linux)</h2>
+<article class="step">
+<p>If choosing the encrypted storage option (linux only), plug in the USB device you wish to use as the storage medium. Then press the “Initialize New USB Storage” option on the home screen and you will be brought to the next screen. Keep in mind all data on the device will be lost when formatting the encrypted device, and make sure to select the right USB device so you don’t accidentally delete the wrong drive. As a precaution it is recommended to unplug any drives which you want to avoid being erased.</p>
+<figure class="figure"><a href="images/screenshot-02.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-02.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 2" loading="lazy" decoding="async"></a><figcaption>Screenshot 2 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After identifying and selecting your USB storage medium in the drop down, select continue and you will be brought to the following screen where you are warned about erasing the disk and asked to verify the encrypted wallet storage:</p>
+<figure class="figure"><a href="images/screenshot-03.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-03.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 3" loading="lazy" decoding="async"></a><figcaption>Screenshot 3 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After continuing, you will be asked to enter the name of the wallet storage:</p>
+<figure class="figure"><a href="images/screenshot-04.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-04.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 4" loading="lazy" decoding="async"></a><figcaption>Screenshot 4 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After continuing you will be prompted to enter a password. Keep in mind that the strength of the passphrase is important and is used to encrypt your storage device. The more difficult and complex the password (length/case/numbers/symbols), the more difficult it would be for an attacker to brute force the device. However, added complexity also means it can be easier to forget. If using a complex password, it is recommended to write it down somewhere so you don’t forget it. If you forget your password you will be locked out of the device and may lose access to your seed phrase/private keys. It is also recommended to make multiple backups on multiple USB devices because USB devices are not always 100% reliable and can sometimes fail or become corrupted. Writing seed phrases on paper which will be generated later in the tutorial can also serve as a secondary backup.</p>
+<figure class="figure"><a href="images/screenshot-05.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-05.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 5" loading="lazy" decoding="async"></a><figcaption>Screenshot 5 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After continuing you will be warned one last time before final confirmation. After confirming the information, click “Initialize Device” and wait for the device to finish formatting:</p>
+<figure class="figure"><a href="images/screenshot-06.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-06.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 6" loading="lazy" decoding="async"></a><figcaption>Screenshot 6 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>If the device initializes successfully you will see the following message.</p>
+<figure class="figure"><a href="images/screenshot-07.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-07.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 7" loading="lazy" decoding="async"></a><figcaption>Screenshot 7 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>You can then press continue to return to the Home screen where you can lock and unlock the storage medium.</p>
+<figure class="figure"><a href="images/screenshot-08.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-08.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 8" loading="lazy" decoding="async"></a><figcaption>Screenshot 8 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>To unlock an already initialized encrypted wallet storage device, click the “unlock wallet storage” button, and enter your passphrase when prompted.:</p>
+<figure class="figure"><a href="images/screenshot-09.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-09.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 9" loading="lazy" decoding="async"></a><figcaption>Screenshot 9 · Select to view full size</figcaption></figure>
+</article>
+</section>
+<section class="tutorial-section" id="signing-wallet"><h2>Create or import a signing wallet</h2>
+<article class="step">
+<p>After the encrypted wallet storage device is initialized and unlocked, the next step is to either import an existing seed phrase into the device or generate a new seed phrase using the signer tool:</p>
+<figure class="figure"><a href="images/screenshot-10.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-10.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 10" loading="lazy" decoding="async"></a><figcaption>Screenshot 10 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After pressing the generate button, your generated seed will be displayed on the next page. Here is where you likely want to write down the seed on paper as an extra backup. Also be aware that the seed is generated but it is not yet saved to your encrypted wallet storage.</p>
+<figure class="figure"><a href="images/screenshot-11.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-11.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 11" loading="lazy" decoding="async"></a><figcaption>Screenshot 11 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>Press the “I Have Written Down the Phrase” button and you will be prompted on the next screen to verify the recovery phrase:</p>
+<figure class="figure"><a href="images/screenshot-12.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-12.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 12" loading="lazy" decoding="async"></a><figcaption>Screenshot 12 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>Once verified, you will see the Wallet Ready screen. Keep in mind the new seed phrase is only a session-only wallet at this point and will be deleted when the session ends unless you save it to the encrypted storage device. To save the seed, click “Save Wallet to Encrypted Storage”.</p>
+<figure class="figure"><a href="images/screenshot-13.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-13.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 13" loading="lazy" decoding="async"></a><figcaption>Screenshot 13 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After choosing to save the wallet to encrypted storage you will be prompted to choose a name for the wallet you are saving to the device. You have a device name you chose earlier, and now you have a separate name for each wallet seed you save to the device:</p>
+<figure class="figure"><a href="images/screenshot-14.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-14.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 14" loading="lazy" decoding="async"></a><figcaption>Screenshot 14 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>You will then see a message notifying you that the wallet was successfully saved to the encrypted wallet storage device:</p>
+<figure class="figure"><a href="images/screenshot-15.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-15.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 15" loading="lazy" decoding="async"></a><figcaption>Screenshot 15 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>Now you can see the session is linked to the new saved wallet seed. You can save multiple seeds to the same wallet and give them unique names. Then you can select the seed you want to use for that session from the drop down, or you can delete an unwanted seed from the device.</p>
+<figure class="figure"><a href="images/screenshot-16.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-16.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 16" loading="lazy" decoding="async"></a><figcaption>Screenshot 16 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>When returning to the Home screen you can now see the session active in the top left of the page. You can clear the session to lock the wallet storage or you can click wallet Status_Management to get back to the wallet Ready screen. Beware when accidentally plugging in the encrypted storage device into windows or another system that you don’t accidentally reformat and delete the encrypted wallet storage. Windows systems won’t recognize the device and may prompt users to scan and reformat the device. Do not do this, or you risk losing access to the data on the device.</p>
+<figure class="figure"><a href="images/screenshot-17.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-17.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 17" loading="lazy" decoding="async"></a><figcaption>Screenshot 17 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>You can press the Address_Key Derivation button to view your seed and also derive addresses from your seed. You can also view your extended private key or extended public key for the active session from this page. Alternatively you can export extended keys from the Wallet Status_Management page.</p>
+<figure class="figure"><a href="images/screenshot-18.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-18.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 18" loading="lazy" decoding="async"></a><figcaption>Screenshot 18 · Select to view full size</figcaption></figure>
+</article>
+</section>
+<section class="tutorial-section" id="watch-only-wallet"><h2>Set up the ElectrumSVP watch-only wallet</h2>
+<article class="step">
+<p>The Account Extended Public key is needed to set up the watch-only wallet on ElectrumSVP for this particular tutorial and workflow. After selecting the button to export it, you will be prompted with a warning screen:</p>
+<figure class="figure"><a href="images/screenshot-19.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-19.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 19" loading="lazy" decoding="async"></a><figcaption>Screenshot 19 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>Pressing the button to show the Account Extended Public Key will reveal the key and a QR code:</p>
+<figure class="figure"><a href="images/screenshot-20.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-20.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 20" loading="lazy" decoding="async"></a><figcaption>Screenshot 20 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>You can scan the QR or copy this Account Extended Public Key and use it when setting up a watch-only wallet on the internet connected device which will be used to monitor transactions and your balance, and it will be used to craft unsigned transactions that can be transmitted to the offline signer over the airgap. First launch the ElectrumSVP wallet and choose “create new wallet”:</p>
+<figure class="figure"><a href="images/screenshot-21.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-21.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 21" loading="lazy" decoding="async"></a><figcaption>Screenshot 21 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>Next type in a name for the watch-only wallet and save it:</p>
+<figure class="figure"><a href="images/screenshot-22.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-22.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 22" loading="lazy" decoding="async"></a><figcaption>Screenshot 22 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>You will be prompted to put in a password to open the watch-only wallet. It is suggested to use a different password than the one you use for your encrypted wallet storage. The encrypted storage password should ideally never touch a device which is connected to the internet.</p>
+<figure class="figure"><a href="images/screenshot-23.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-23.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 23" loading="lazy" decoding="async"></a><figcaption>Screenshot 23 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After this, the wallet GUI will open but you will have only created an account and not yet a watch-only wallet.</p>
+<figure class="figure"><a href="images/screenshot-24.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-24.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 24" loading="lazy" decoding="async"></a><figcaption>Screenshot 24 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>The next step is to click the “Add Account” button with the folder icon in the top left corner of the GUI. You will be prompted with the Account Types screen. Select “watch-only” and click next to see the screen where you will scan or paste your Account Extended Public Key which is exported from the offline signer app.</p>
+<figure class="figure"><a href="images/screenshot-25.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-25.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 25" loading="lazy" decoding="async"></a><figcaption>Screenshot 25 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>On the next screen you can either paste in the Account Extended Public key or use the QR scanner to scan the QR code generated by the SatoshiVision-signer app.</p>
+<figure class="figure"><a href="images/screenshot-26.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-26.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 26" loading="lazy" decoding="async"></a><figcaption>Screenshot 26 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>For this example we are scanning the QR code we generated earlier on the offline signer app:</p>
+<figure class="figure"><a href="images/screenshot-27.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-27.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 27" loading="lazy" decoding="async"></a><figcaption>Screenshot 27 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After pressing finish on the wallet creation page, you will be brought back to the wallet GUI with your watch-only wallet now set up:</p>
+<figure class="figure"><a href="images/screenshot-28.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-28.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 28" loading="lazy" decoding="async"></a><figcaption>Screenshot 28 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>If you want to verify the Account Extended Public Key associated with your new watch-only account you can click the Account menu and then select Account Information:</p>
+<figure class="figure"><a href="images/screenshot-29.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-29.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 29" loading="lazy" decoding="async"></a><figcaption>Screenshot 29 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>If you click the destinations tab you will see a long list of addresses associated with your account. The wallet can see your transactions, addresses, and balances even though the private keys are safe in your offline encrypted storage device. Even if the Account Extended Public Key was stolen by an attacker, they would not be able to steal your funds without the private keys.</p>
+<figure class="figure"><a href="images/screenshot-30.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-30.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 30" loading="lazy" decoding="async"></a><figcaption>Screenshot 30 · Select to view full size</figcaption></figure>
+</article>
+</section>
+<section class="tutorial-section" id="receive-funds"><h2>Receive and verify funds</h2>
+<article class="step">
+<p>Alternatively you can click the Receive tab to view your next fresh receiving address on the derivation path and also a QR code is displayed conveniently. You are now ready to receive BitcoinSV into your wallet:</p>
+<figure class="figure"><a href="images/screenshot-31.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-31.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 31" loading="lazy" decoding="async"></a><figcaption>Screenshot 31 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>Use your address to receive Bitcoin BSV from an exchange or external account:</p>
+<figure class="figure"><a href="images/screenshot-32.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-32.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 32" loading="lazy" decoding="async"></a><figcaption>Screenshot 32 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>Once you see a green check you know the transaction is confirmed, but you can still send unconfirmed coins if you wish. If accepted, the transactions will be confirmed by miners in a future block.</p>
+<figure class="figure"><a href="images/screenshot-33.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-33.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 33" loading="lazy" decoding="async"></a><figcaption>Screenshot 33 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>For an added verification you can also check the BREAD proof of your transactions to verify they are accepted by the network:</p>
+<figure class="figure"><a href="images/screenshot-34.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-34.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 34" loading="lazy" decoding="async"></a><figcaption>Screenshot 34 · Select to view full size</figcaption></figure>
+<figure class="figure"><a href="images/screenshot-35.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-35.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 35" loading="lazy" decoding="async"></a><figcaption>Screenshot 35 · Select to view full size</figcaption></figure>
+</article>
+</section>
+<section class="tutorial-section" id="unsigned-transaction"><h2>Create and transfer an unsigned transaction</h2>
+<article class="step">
+<p>Now that you have coins in your account, the next step is to understand how to craft an unsigned transaction in the watch-only wallet. The wallet is able to craft transactions but since it is watch-only and the private keys are offline, it won’t be able to sign the transaction or broadcast it, until it gets help from the offline signer. If you go to the send tab you can enter your destinations and amounts, and get ready to create an unsigned transaction. Once ready press the “Preview” button:</p>
+<figure class="figure"><a href="images/screenshot-36.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-36.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 36" loading="lazy" decoding="async"></a><figcaption>Screenshot 36 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After pressing “Preview” you will be prompted with a new screen that displays the unsigned transaction information. Since this tutorial is using the animated QR workflow, choose the QR option from the drop down. You have the option to display the transaction alone, or display the transaction data along with previous outputs. Using the option that displays previous outputs can be helpful and is often said to be more secure, but the QR payload may be bigger. Since BSV uses a forkID sighash flag that commits to previous outputs, displaying the regular transaction can still be very secure even against theoretical edge cases, so for example a user cannot be tricked into signing a transaction with an unusually large fee.</p>
+<figure class="figure"><a href="images/screenshot-37.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-37.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 37" loading="lazy" decoding="async"></a><figcaption>Screenshot 37 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After clicking the QR code option in the transaction preview page, an animated QR code will pop up, ranging from one frame to many frames. The QR represents the unsigned transaction that was just created in the ElectrumSVP watch-only wallet. Next we will use the SatoshiVision-Signer application to scan this transaction over an airgap.</p>
+<figure class="figure"><a href="images/screenshot-38.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-38.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 38" loading="lazy" decoding="async"></a><figcaption>Screenshot 38 · Select to view full size</figcaption></figure>
+</article>
+</section>
+<section class="tutorial-section" id="offline-signing"><h2>Review and sign offline</h2>
+<article class="step">
+<p>To proceed, re-open the SatoshiVision-Signer application on your cold storage device which ideally is deliberately and permanently disconnected from the internet. Unlock the encrypted wallet storage if needed. Then click the “Load Transaction” option:</p>
+<figure class="figure"><a href="images/screenshot-39.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-39.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 39" loading="lazy" decoding="async"></a><figcaption>Screenshot 39 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>You will be prompted with a screen that allows you to either paste the unsigned transaction or scan the QR code of the unsigned transaction. Choose the Scan QR Code option and then point the camera from your offline cold device at the watch-only wallet. Direct the camera to the QR code that was generated on the “Preview” transaction screen inside the ElectrumSVP watch-only wallet:</p>
+<figure class="figure"><a href="images/screenshot-40.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-40.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 40" loading="lazy" decoding="async"></a><figcaption>Screenshot 40 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After scanning the unsigned transaction from the Electrum watch-only wallet, the Signer app will then import and load the transaction, and display all the information about the transaction on the screen including amounts, destinations, and whether previous outputs were provided. It is important for the user to verify the information on the screen, and this process protects a user from theoretical attacks where they may be tricked to sign the wrong transaction:</p>
+<figure class="figure"><a href="images/screenshot-41.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-41.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 41" loading="lazy" decoding="async"></a><figcaption>Screenshot 41 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>After verifying all of the information and accepting any security trade-offs if there are missing previous transactions, the transaction becomes approved. From here the user can proceed by pressing the “continue to signing” button:</p>
+<figure class="figure"><a href="images/screenshot-42.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-42.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 42" loading="lazy" decoding="async"></a><figcaption>Screenshot 42 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>Next, since the session signing seed is the seed selected for the encrypted storage, press the “use session signing seed” option. If no encrypted storage is used, or a session is not active yet, the user can optionally choose to manually enter the seed phrase mnemonic. The manual method is the required workflow for Windows or macOS users because the signer does not support encrypted storage on those systems.</p>
+<figure class="figure"><a href="images/screenshot-43.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-43.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 43" loading="lazy" decoding="async"></a><figcaption>Screenshot 43 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>If the seed matches the Account Extended Public Key on the watch-only wallet, signing will be successful and the signed transaction will now be displayed in the QR code on the SatoshiVision-Signer application. This QR code now needs to be scanned by the watch-only wallet in order to be broadcast to the network.</p>
+<figure class="figure"><a href="images/screenshot-44.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-44.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 44" loading="lazy" decoding="async"></a><figcaption>Screenshot 44 · Select to view full size</figcaption></figure>
+</article>
+</section>
+<section class="tutorial-section" id="broadcast"><h2>Return the signed transaction and broadcast</h2>
+<article class="step">
+<p>To scan the transaction and load it into the watch-only wallet for broadcast, first reopen the ElectrumSVP watch-only wallet on your internet connected device. Click the “tools” menu and then click the “Load transaction” option. You can choose the “From QR code” option which will open the webcam to scan the signed transaction.</p>
+<figure class="figure"><a href="images/screenshot-45.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-45.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 45" loading="lazy" decoding="async"></a><figcaption>Screenshot 45 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>Point the webcam at the offline signer and at the signed transaction QR code and the wallet will load and recognize the transaction, displaying the preview screen with all of the details. Notice the status is an “External signed transaction”. The next step is simply to press the Broadcast button to submit the transaction to the BitcoinSV mining network.</p>
+<figure class="figure"><a href="images/screenshot-46.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-46.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 46" loading="lazy" decoding="async"></a><figcaption>Screenshot 46 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>Once broadcast successfully, a message will pop up saying payment sent:</p>
+<figure class="figure"><a href="images/screenshot-47.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-47.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 47" loading="lazy" decoding="async"></a><figcaption>Screenshot 47 · Select to view full size</figcaption></figure>
+</article>
+<article class="step">
+<p>You can then check the history tab where you can see the unconfirmed transaction has been successfully broadcast. Once the transaction gets a green check mark, you will know it has been confirmed on the network. At this stage the complete offline signing, watch-only, QR code workflow has been completed. You can now repeat this process for any transaction you want while keeping private keys completely separated from an internet connection.</p>
+<figure class="figure"><a href="images/screenshot-48.png" target="_blank" rel="noopener noreferrer"><img src="images/screenshot-48.png" alt="SatoshiVision-Signer and ElectrumSVP tutorial screenshot 48" loading="lazy" decoding="async"></a><figcaption>Screenshot 48 · Select to view full size</figcaption></figure>
+</article>
+</section>
+<footer class="footer">
+<p>This tutorial demonstrates a basic workflow using SatoshiVision-Signer and an ElectrumSVP watch-only wallet. Keep private keys and recovery phrases offline, verify transaction details on the signer before approving, and protect encrypted storage passphrases.</p>
+<p><a href="/download.html">Download SatoshiVision-Signer</a> · <a href="https://satoshivision.cash/">Satoshi Vision home</a></p>
+<a class="backtop" href="#top">Back to top ↑</a>
+</footer>
+</main>
+</body>
+</html>

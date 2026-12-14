@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Satoshi Vision - Independent Bitcoin SV software development, technology and projects.">
-
+    <meta name="description" content="Satoshi Vision - Independent Bitcoin SV software development, technology, projects and educational resources.">
     <meta name="theme-color" content="#111214">
 
     <title>Satoshi Vision | Bitcoin SV Technology</title>
@@ -77,7 +75,6 @@
         .hero {
             text-align: center;
             padding: 125px 20px 135px;
-
             background:
                 radial-gradient(
                     ellipse at 50% 45%,
@@ -146,6 +143,15 @@
             color: #ff8800;
         }
 
+        .button.tutorial {
+            background: #75aaff;
+            color: #111214;
+        }
+
+        .button.tutorial:hover {
+            background: #9bc1ff;
+        }
+
         /* SECTIONS */
 
         .section {
@@ -207,30 +213,96 @@
             min-height: 75px;
         }
 
-        .card a {
-            display: inline-block;
-            color: #ff8800;
+        .card-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 22px;
             margin-top: 22px;
+        }
+
+        .card-links a {
+            color: #ff8800;
             font-weight: bold;
             font-size: 14px;
         }
 
-        .card a:hover {
+        .card-links a:hover {
             color: #ffaa33;
         }
 
-        /* ABOUT */
+        .card-links a.guide-link {
+            color: #75aaff;
+        }
 
-        .about-section {
+        .card-links a.guide-link:hover {
+            color: #9bc1ff;
+        }
+
+        /* TUTORIALS */
+
+        .tutorial-section {
             background: #181a1d;
             border-top: 1px solid #303236;
             border-bottom: 1px solid #303236;
         }
 
+        .tutorial-content {
+            max-width: 1100px;
+            margin: auto;
+            padding: 85px 25px;
+        }
+
+        .tutorial-content h2 {
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .tutorial-content h2 span {
+            color: #ff8800;
+        }
+
+        .tutorial-content > p {
+            color: #aaaaaa;
+            max-width: 750px;
+            margin-bottom: 38px;
+        }
+
+        .tutorial-card {
+            background: #202226;
+            border: 1px solid #35373a;
+            border-left: 4px solid #75aaff;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .tutorial-card h3 {
+            color: #ffffff;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .tutorial-card p {
+            color: #aaaaaa;
+            max-width: 750px;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        /* ABOUT */
+
         .about-content {
             max-width: 1100px;
             margin: auto;
-            padding: 80px 25px;
+            padding: 85px 25px;
+        }
+
+        .about-content h2 {
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .about-content h2 span {
+            color: #ff8800;
         }
 
         .about-content p {
@@ -246,6 +318,7 @@
             text-align: center;
             color: #777777;
             font-size: 13px;
+            border-top: 1px solid #303236;
         }
 
         footer a {
@@ -283,11 +356,15 @@
                 font-size: 16px;
             }
 
-            .section {
+            .section,
+            .tutorial-content,
+            .about-content {
                 padding: 65px 22px;
             }
 
-            .section h2 {
+            .section h2,
+            .tutorial-content h2,
+            .about-content h2 {
                 font-size: 29px;
             }
 
@@ -302,9 +379,9 @@
 
 <header>
     <nav>
-        <a class="brand" href="#">
+        <a class="brand" href="/">
             <img
-                src="theme/img/satoshivisionwhiteorangelogo.png"
+                src="/theme/img/satoshivisionwhiteorangelogo.png"
                 alt="Satoshi Vision"
             >
         </a>
@@ -312,9 +389,9 @@
         <div class="nav-links">
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
-            <a href="https://github.com/TruthMachine">
-                GitHub
-            </a>
+            <a href="/download.html">Download</a>
+            <a href="#tutorials">Tutorials</a>
+            <a href="https://github.com/TruthMachine">GitHub</a>
         </div>
     </nav>
 </header>
@@ -341,47 +418,18 @@
         </p>
 
         <div class="hero-buttons">
-            <a
-                class="button"
-                href="#projects"
-            >
+            <a class="button" href="#projects">
                 Explore Projects
             </a>
 
-            <a
-                class="button secondary"
-                href="https://github.com/TruthMachine"
-            >
+            <a class="button secondary"
+               href="https://github.com/TruthMachine">
                 GitHub
             </a>
-        </div>
 
-    </section>
-
-    <!-- ABOUT -->
-
-    <section class="about-section" id="about">
-
-        <div class="about-content">
-
-            <h2>
-                About <span>Satoshi Vision</span>
-            </h2>
-
-            <p>
-                Satoshi Vision is an independent software
-                development initiative focused on Bitcoin SV.
-
-                Our work encompasses wallet technology,
-                transaction security, offline signing and
-                tools designed to support the Bitcoin
-                ecosystem.
-
-                We believe in the importance of individual
-                control, security and the original principles
-                of peer-to-peer electronic cash.
-            </p>
-
+            <a class="button tutorial" href="#tutorials">
+                Tutorials &amp; Guides
+            </a>
         </div>
 
     </section>
@@ -412,9 +460,20 @@
                     of private keys.
                 </p>
 
-                <a href="https://github.com/TruthMachine/ElectrumSVP-Signer">
-                    Explore Signer →
-                </a>
+                <div class="card-links">
+                    <a href="https://github.com/TruthMachine/SatoshiVision-Signer">
+                        Explore Signer →
+                    </a>
+
+                    <a href="/download.html">
+                        Download Signer →
+                    </a>
+
+                    <a class="guide-link"
+                       href="/tutorials/satoshivision-signer/">
+                        Read the Tutorial →
+                    </a>
+                </div>
 
             </div>
 
@@ -429,8 +488,51 @@
                     transaction management.
                 </p>
 
-                <a href="https://github.com/TruthMachine/ElectrumSVP">
-                    Explore ElectrumSVP →
+                <div class="card-links">
+                    <a href="https://electrumsv.io/" target="_blank" rel="noopener noreferrer">
+                        Official Website →
+                    </a>
+
+                    <a href="https://github.com/TruthMachine/ElectrumSVP" target="_blank" rel="noopener noreferrer">
+                        GitHub Repository →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TUTORIALS -->
+
+    <section class="tutorial-section" id="tutorials">
+
+        <div class="tutorial-content">
+
+            <h2>
+                Tutorials &amp; <span>Guides</span>
+            </h2>
+
+            <p>
+                Practical documentation, walkthroughs and
+                educational resources for Satoshi Vision
+                software and tools.
+            </p>
+
+            <div class="tutorial-card">
+
+                <h3>Satoshi Vision Signer – User Guide</h3>
+
+                <p>
+                    Learn how to set up and use the offline
+                    signer through a detailed, illustrated
+                    step-by-step walkthrough.
+                </p>
+
+                <a class="button tutorial"
+                   href="/tutorials/satoshivision-signer/">
+                    Read the Signer Tutorial →
                 </a>
 
             </div>
@@ -439,9 +541,35 @@
 
     </section>
 
-</main>
+    <!-- ABOUT -->
 
-<!-- FOOTER -->
+    <section id="about">
+
+        <div class="about-content">
+
+            <h2>
+                About <span>Satoshi Vision</span>
+            </h2>
+
+            <p>
+                Satoshi Vision is an independent software
+                development initiative focused on Bitcoin SV.
+
+                Our work encompasses wallet technology,
+                transaction security, offline signing and
+                tools designed to support the Bitcoin
+                ecosystem.
+
+                We believe in the importance of individual
+                control, security and the original principles
+                of peer-to-peer electronic cash.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
 
 <footer>
 
@@ -456,4 +584,3 @@
 
 </body>
 </html>
-
